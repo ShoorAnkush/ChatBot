@@ -1,0 +1,226 @@
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  font-family: "Poppins", sans-serif;
+  color: #334e68; /* dark slate text */
+}
+
+.chatbot-wrapper {
+  display: flex;
+  justify-content: center;
+  height: 100vh;
+  padding-top: 50px;
+  background: linear-gradient(135deg, #8faadc, #e9ecf2);
+  gap: 20px;
+}
+
+.welcome-section {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 200px 20px; 
+  font-size: 1.5rem;
+  color: #1e293b;
+  text-align: center;
+}
+
+.welcome-section h2 {
+  overflow: hidden;   
+  border-right: 0.15em solid #3b82f6; /* bright blue */
+  white-space: nowrap;
+  margin: 0 auto;
+  letter-spacing: 0.1em;
+  animation: typing 3s steps(30, end), blink-caret 0.75s step-end infinite;
+}
+
+.chatbot-container {
+  display: flex;
+  flex-direction: column;
+  width: 400px;
+  height: 550px;
+  border-radius: 8px;
+  box-shadow: 0 20px 40px rgba(100, 116, 139, 0.25);
+  overflow: hidden;
+  background: linear-gradient(135deg, #bdcbfa, #cfdafc);
+  font-family: "Poppins", sans-serif;
+  margin: 20px;
+  transition: background 0.6s ease; /* visible smooth transition */
+}
+
+.chatbot-header {
+  height: 60px;
+  background: linear-gradient(90deg, #2c3a99, #4f63d1);
+  color: #e0e7ff; /* soft light text */
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 0 20px;
+  font-size: 18px;
+  border-bottom: 1px solid rgba(224, 231, 255, 0.3);
+  backdrop-filter: blur(6px);
+}
+
+.bot-icon {
+  font-size: 28px;
+  color: #94c6fc;
+  display: flex;
+  align-items: center;
+  line-height: 1;
+  margin-bottom: 4px;
+}
+
+.message-body {
+  height: auto;
+}
+
+.message-content {
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+  gap: 12px;
+  overflow-y: auto;
+  background: rgba(229, 231, 235, 0.7);
+  scroll-behavior: smooth;
+  padding-top: 5px;
+}
+
+.user {
+  max-width: 80%;
+  background: linear-gradient(135deg, #60a5fa, #3b82f6);
+  color: #fff;
+  overflow-wrap: break-word;
+  margin: 0 10px 10px auto;
+  padding: 0 20px;
+  border-radius: 10px;
+  display: inline-block;
+  box-shadow: 0 2px 8px rgba(59, 130, 246, 0.3);
+  animation: fadeInUp 0.3s ease forwards;
+}
+
+.bot {
+  max-width: 80%;
+  overflow-wrap: break-word;
+  background: rgba(59, 130, 246, 0.15);
+  color: #1e293b;
+  text-align: left;
+  padding: 0 20px;
+  border-radius: 15px;
+  margin: 0 auto 10px 10px;
+  display: inline-block;
+  font-style: italic;
+  box-shadow: 0 2px 8px rgba(100, 116, 139, 0.15);
+  animation: fadeInUp 0.3s ease forwards;
+}
+
+.chat-input {
+  position: relative;
+  background: linear-gradient(135deg, #bfdbfe, #93c5fd);
+  display: flex;
+  align-items: center;
+  padding: 15px 20px;
+}
+
+.message-input {
+  width: 100%;
+  height: 40px;
+  border: none;
+  border-radius: 20px;
+  padding: 10px 45px 10px 16px;
+  outline: none;
+  font-size: 16px;
+  transition: background-color 0.3s ease;
+  background-color: #f1f5f9;
+  color: #334e68;
+}
+
+.message-input::placeholder {
+  color: #94a3b8;
+  font-style: italic;
+}
+
+.send-btn {
+  position: absolute;
+  font-size: 26px;
+  right: 25px;
+  color: #485ccc;
+  cursor: pointer;
+  border: none;
+  background: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: color 0.3s ease;
+}
+
+.send-btn:hover {
+  color: #16a34a;
+}
+
+@keyframes fadeInUp {
+  0% {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes typing {
+  from { width: 0 }
+  to { width: 100% }
+}
+
+@keyframes blink-caret {
+  50% { border-color: transparent }
+  100% { border-color: #3b82f6 }
+}
+
+.message-content::-webkit-scrollbar {
+  width: 8px;
+}
+
+.message-content::-webkit-scrollbar-track {
+  background: rgba(156, 163, 175, 0.1);
+  border-radius: 4px;
+}
+
+.message-content::-webkit-scrollbar-thumb {
+  background: rgba(59, 130, 246, 0.3);
+  border-radius: 4px;
+  transition: background 0.3s ease;
+}
+
+.message-content::-webkit-scrollbar-thumb:hover {
+  background: rgba(59, 130, 246, 0.6);
+}
+
+/* Responsive styles */
+@media screen and (max-width: 480px) {
+  .chatbot-wrapper {
+    flex-direction: column;
+    padding-top: 20px;
+    height: auto;
+    min-height: 100vh;
+    gap: 15px;
+    align-items: center;
+  }
+
+  .welcome-section {
+    padding: 40px 10px;
+    font-size: 1.2rem;
+  }
+
+  .chatbot-container {
+    width: 95vw;
+    height: 70vh;
+    margin: 0;
+  }
+}
