@@ -13,7 +13,7 @@ const formatMessage = (text) => {
   return formatted;
 };
 
-export const ChatMessage = ({ messages = [] }) => {
+export const ChatMessage = ({ messages = [], isLoading }) => {
   const messageContentRef = useRef(null);
 
   useEffect(() => {
@@ -25,13 +25,21 @@ export const ChatMessage = ({ messages = [] }) => {
   return (
     <div className="message-content" ref={messageContentRef}>
       {messages.map((curMessage, index) => (
-        <div key={index} className={`message ${curMessage.fromUser ? "user" : "bot"}`}>
-          {/* Render formatted HTML safely */}
+        <div key={index}
+          className={`message-wrapper ${curMessage.fromUser ? "user" : "bot"}`}>
           <p
-            dangerouslySetInnerHTML={{ __html: formatMessage(curMessage.text) }}
-          />
+            dangerouslySetInnerHTML={{ __html: formatMessage(curMessage.text) }} />
+          {curMessage.timestamp && (
+            <small className="timestamp">{curMessage.timestamp}</small>
+          )}
         </div>
       ))}
+
+      {isLoading && (
+        <div className="bot-indicator">
+          <span></span><span></span><span></span>
+        </div>
+      )}
     </div>
   );
 };
