@@ -1,9 +1,12 @@
 import { ChatMessage } from "./ChatMessage"
 
-export const ChatBotMessages = () => {
+export const ChatBotMessages = ({messages, isLoading}) => {
     return (
         <div className="message-body">
-            <ChatMessage />
+            <ChatMessage
+                messages={messages}
+                isLoading={isLoading}
+            />
         </div>
     )
 }
